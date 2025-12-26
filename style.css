@@ -1,0 +1,249 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  background: #001f33;
+}
+
+.background {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  top: 0;
+  left: 0;
+}
+
+.gradient-layer {
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(-45deg, #0077b5, #00a0dc, #004e75, #0dcaf0);
+  background-size: 400% 400%;
+  animation: gradientFlow 12s ease infinite;
+  filter: blur(100px);
+  z-index: 0;
+  opacity: 0.8;
+}
+
+
+.wave {
+  position: absolute;
+  bottom: 0;
+  width: 200%;
+  height: 220px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 1000px / 200px;
+  animation: waveMotion 10s infinite linear;
+  transform: translate3d(0, 0, 0);
+}
+
+.wave1 { opacity: 0.5; animation-delay: 0s; }
+.wave2 { bottom: -20px; opacity: 0.3; animation-delay: -4s; }
+.wave3 { bottom: -40px; opacity: 0.2; animation-delay: -8s; }
+
+@keyframes waveMotion {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes gradientFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+
+#particleCanvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.container {
+  position: relative;
+  z-index: 10;
+  animation: fadeIn 1s ease-in-out;
+}
+
+.login-box {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  padding: 40px 50px;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+  width: 360px;
+  text-align: center;
+  animation: slideUp 0.8s ease;
+  border: 1px solid rgba(255,255,255,0.3);
+}
+
+.logo {
+  font-size: 48px;
+  background-color: #0077b5;
+  color: white;
+  border-radius: 8px;
+  display: inline-block;
+  width: 80px;
+  height: 60px;
+  line-height: 60px;
+  margin-bottom: 10px;
+  animation: pulse 2s infinite;
+}
+
+h2 {
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 5px;
+}
+
+p {
+  color: #666;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+.input-group {
+  position: relative;
+  margin-bottom: 25px;
+  opacity: 0;
+  transform: translateY(15px);
+  transition: 0.5s ease;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 12px 10px;
+  border: 1.5px solid #ccc;
+  border-radius: 8px;
+  outline: none;
+  transition: 0.3s;
+}
+
+.input-group label {
+  position: absolute;
+  left: 10px;
+  top: 12px;
+  color: #888;
+  font-size: 14px;
+  pointer-events: none;
+  transition: 0.3s;
+}
+
+.input-group input:focus {
+  border-color: #0077b5;
+}
+
+.input-group input:focus + label,
+.input-group input:valid + label {
+  top: -10px;
+  left: 8px;
+  background: white;
+  font-size: 12px;
+  color: #0077b5;
+  padding: 0 4px;
+}
+
+.forgot {
+  text-align: right;
+  font-size: 13px;
+  color: #0077b5;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+.forgot:hover { text-decoration: underline; }
+
+.btn {
+  width: 100%;
+  padding: 12px;
+  background: #0077b5;
+  border: none;
+  color: white;
+  font-size: 16px;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 119, 181, 0.3);
+}
+
+.btn:hover {
+  background: #005582;
+  box-shadow: 0 0 15px #00a0dc;
+  transform: scale(1.05);
+}
+
+.join {
+  margin-top: 20px;
+  color: #555;
+}
+
+.join a {
+  color: #0077b5;
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.join a:hover { text-decoration: underline; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(50px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(0,119,181,0.6); }
+  70% { box-shadow: 0 0 0 20px rgba(0,119,181,0); }
+  100% { box-shadow: 0 0 0 0 rgba(0,119,181,0); }
+}
+
+/* Dark mode and toggle */
+.theme-toggle {
+  transition: background 0.3s, color 0.3s;
+}
+
+body.dark-mode {
+  background: linear-gradient(-45deg, #00222e, #003646, #002836, #083244);
+  color: #e9f8ff;
+}
+
+body.dark-mode .login-box {
+  background: rgba(10,20,28,0.85);
+  border: 1px solid rgba(255,255,255,0.04);
+  color: #e9f8ff;
+}
+
+body.dark-mode .logo { background-color: #005582; }
+
+body.dark-mode .forgot, body.dark-mode .join a { color: #9fd6ff; }
+
+body.dark-mode .btn {
+  background: #005582;
+  color: #ffffff;
+}
+
+body.dark-mode .theme-toggle {
+  background: rgba(0,0,0,0.5);
+  color: #fff;
+}
